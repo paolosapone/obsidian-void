@@ -7,7 +7,7 @@
 
 ### Notes View
 
-![Nigth notes preview](img/screenshot.png)
+![Night notes preview](img/screenshot.png)
 
 > This theme is designed for dark mode only. In light mode, it may look bad and become hard to read.
 
