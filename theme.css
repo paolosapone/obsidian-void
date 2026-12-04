@@ -267,7 +267,7 @@ body.theme-dark .workspace-tab-header.is-active {
 
 body.theme-dark .titlebar,
 body.theme-dark .titlebar-text {
-    background: var(--void-bg-0);
+    background: var(--background-primary);
     color: var(--void-text-2);
     font-size: 12px;
 }
@@ -397,7 +397,7 @@ body.theme-dark .workspace-tab-header-container {
 
 body.theme-dark .titlebar-button-container,
 body.theme-dark .titlebar-button {
-    background: var(--void-bg-2);
+    background: var(--background-primary);
 }
 
 body.theme-dark .titlebar-button:hover {
