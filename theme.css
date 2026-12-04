@@ -565,7 +565,7 @@ body.theme-dark .cm-s-obsidian .cm-inline-code *::selection {
 body.theme-dark .markdown-preview-view pre {
     background: var(--void-bg-4);
     border: 1px solid var(--void-border);
-    border-radius: var(--void-radius-lg);
+    border-radius: var(--void-radius-xl);
     padding: 1em 1.2em;
     margin: 1em 0;
 }
@@ -581,6 +581,15 @@ body.theme-dark .markdown-preview-view pre code {
 body.theme-dark .cm-s-obsidian .HyperMD-codeblock {
     background: var(--void-bg-4);
     color: var(--void-text-0);
+}
+
+/* In the editor a code block is a stack of lines: round only the outer ones */
+body.theme-dark .markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock-begin {
+    border-radius: var(--void-radius-xl) var(--void-radius-xl) 0 0;
+}
+
+body.theme-dark .markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock-end {
+    border-radius: 0 0 var(--void-radius-xl) var(--void-radius-xl);
 }
 
 /* Settings: Community themes/plugins selection and flairs */
