@@ -68,6 +68,7 @@
     --text-faint: var(--void-text-2);
     --text-accent: var(--void-accent);
     --text-accent-hover: var(--void-accent-glow);
+    --bold-color: color-mix(in srgb, var(--void-accent) 60%, var(--void-text-0));
     --inline-title-color: var(--void-accent-glow);
     --interactive-accent: var(--void-accent);
     --interactive-accent-hover: var(--void-accent-glow);
@@ -331,8 +332,13 @@ body.theme-dark .tag:hover {
 
 strong,
 .cm-strong {
-    color: var(--void-text-0);
+    color: var(--bold-color);
     font-weight: var(--font-weight-semibold);
+}
+
+/* Beats the cm-quote color so bold stays tinted inside blockquotes while editing */
+body.theme-dark .markdown-source-view.mod-cm6 .cm-content .cm-line span.cm-strong {
+    color: var(--bold-color);
 }
 
 em,
