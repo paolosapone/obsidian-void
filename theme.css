@@ -26,6 +26,8 @@
     --void-link-external: #8ab4f8;
     --void-link-external-hover: #b8d2fb;
     --void-transition-fast: 0.15s ease;
+    /* The faint light halo is what keeps the shadow visible on near-black */
+    --void-shadow-soft: 0 4px 14px rgba(0, 0, 0, 0.6), 0 0 12px rgba(var(--void-highlight-rgb), 0.06);
 
     --void-radius-sm: 3px;
     --void-radius-md: 4px;
@@ -572,6 +574,7 @@ body.theme-dark .markdown-preview-view pre {
     background: var(--void-bg-4);
     border: 1px solid var(--void-border);
     border-radius: var(--void-radius-xl);
+    box-shadow: var(--void-shadow-soft);
     padding: 1em 1.2em;
     margin: 1em 0;
 }
@@ -628,6 +631,7 @@ body.theme-dark .markdown-source-view.mod-cm6 .cm-table-widget table {
     margin: 1.5em 0;
     border: 1px solid var(--void-table-border);
     border-radius: var(--void-radius-xl);
+    box-shadow: var(--void-shadow-soft);
 }
 
 body.theme-dark .markdown-preview-view :is(th, td),
