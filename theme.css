@@ -265,6 +265,54 @@ body.theme-dark .workspace-tab-header.is-active {
     border-bottom: 1px solid var(--void-border);
 }
 
+/* Editor tabs: only the active one gets a shape, a bordered pill.
+   Sidebar tabs are left untouched (.mod-root is the editor area) */
+body.theme-dark .workspace .mod-root .workspace-tab-header {
+    padding: 0 3px 6px;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+/* Obsidian's curved tab corners and the separators between tabs */
+body.theme-dark .workspace .mod-root .workspace-tab-header::before,
+body.theme-dark .workspace .mod-root .workspace-tab-header::after,
+body.theme-dark .workspace .mod-root .workspace-tab-header-inner::after {
+    display: none;
+}
+
+body.theme-dark .workspace .mod-root .workspace-tab-header .workspace-tab-header-inner {
+    padding: 0 6px 0 12px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 999px;
+}
+
+body.theme-dark .workspace .mod-root .workspace-tab-header.is-active .workspace-tab-header-inner {
+    border-color: var(--void-table-border);
+}
+
+/* New tab button: round, filled with the accent */
+body.theme-dark .workspace .mod-root .workspace-tab-header-new-tab {
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+body.theme-dark .workspace .mod-root .workspace-tab-header-new-tab .clickable-icon {
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border-radius: 50%;
+    background: var(--void-accent);
+    color: var(--text-on-accent);
+}
+
+body.theme-dark .workspace .mod-root .workspace-tab-header-new-tab .clickable-icon:hover {
+    background: var(--void-accent-glow);
+    color: var(--text-on-accent);
+}
+
 body.theme-dark .titlebar,
 body.theme-dark .titlebar-text {
     background: var(--background-primary);
