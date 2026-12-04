@@ -577,47 +577,71 @@ body.theme-dark .flair.mod-pop {
     color: var(--void-accent);
     border: 1px solid var(--void-border);
 }
-body.theme-dark .markdown-preview-view table {
-    border-collapse: collapse;
+/* Tables. Rounded corners need separate borders: the table draws the outer
+   frame, cells only draw the inner lines. Corner cells are rounded one by one
+   because overflow: hidden would clip the live preview row/column handles */
+body.theme-dark .markdown-preview-view table,
+body.theme-dark .markdown-source-view.mod-cm6 .cm-table,
+body.theme-dark .markdown-source-view.mod-cm6 .cm-table-widget table {
+    border-collapse: separate;
+    border-spacing: 0;
     width: 100%;
     margin: 1.5em 0;
     border: 1px solid var(--void-table-border);
+    border-radius: var(--void-radius-xl);
+}
+
+body.theme-dark .markdown-preview-view :is(th, td),
+body.theme-dark .markdown-source-view.mod-cm6 :is(.cm-table, .cm-table-widget) :is(th, td) {
+    padding: 0.6em 0.8em;
+    border-width: 0 1px 1px 0;
+    border-style: solid;
+    border-color: var(--void-table-border);
+}
+
+body.theme-dark .markdown-preview-view :is(th, td):last-child,
+body.theme-dark .markdown-source-view.mod-cm6 :is(.cm-table, .cm-table-widget) :is(th, td):last-child {
+    border-right-width: 0;
+}
+
+body.theme-dark .markdown-preview-view tbody tr:last-child > td,
+body.theme-dark .markdown-source-view.mod-cm6 :is(.cm-table, .cm-table-widget) tbody tr:last-child > td {
+    border-bottom-width: 0;
 }
 
 body.theme-dark .markdown-preview-view th,
-body.theme-dark .markdown-preview-view td {
-    padding: 0.6em 0.8em;
-    border: 1px solid var(--void-table-border);
-}
-
-body.theme-dark .markdown-preview-view th {
-    background: transparent;
+body.theme-dark .markdown-source-view.mod-cm6 :is(.cm-table, .cm-table-widget) th {
+    background: rgba(var(--void-highlight-rgb), 0.14);
+    color: var(--void-text-0);
+    font-weight: var(--font-weight-semibold);
     text-align: left;
-    border-bottom: 2px solid var(--void-table-border);
+    border-bottom: 2px solid var(--void-text-2);
 }
 
-body.theme-dark .markdown-source-view.mod-cm6 .cm-table,
-body.theme-dark .markdown-source-view.mod-cm6 .cm-table-widget table {
-    border-collapse: collapse;
-    width: 100%;
-    margin: 1.5em 0;
-    border: 1px solid var(--void-table-border);
+/* Zebra rows, painted on the cells so they follow the rounded corners.
+   Translucent, so inline code and selection stay visible on top */
+body.theme-dark .markdown-rendered tbody tr:nth-child(even) > td,
+body.theme-dark .markdown-source-view.mod-cm6 .cm-table-widget tbody tr:nth-child(even) > td {
+    background-color: rgba(var(--void-highlight-rgb), 0.06);
 }
 
-body.theme-dark .markdown-source-view.mod-cm6 .cm-table th,
-body.theme-dark .markdown-source-view.mod-cm6 .cm-table td,
-body.theme-dark .markdown-source-view.mod-cm6 .cm-table-widget th,
-body.theme-dark .markdown-source-view.mod-cm6 .cm-table-widget td {
-    padding: 0.6em 0.8em;
-    border: 1px solid var(--void-table-border);
+/* Inner radius: the outer one minus the 1px frame */
+body.theme-dark :is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-table-widget) thead tr > th:first-child {
+    border-top-left-radius: calc(var(--void-radius-xl) - 1px);
 }
 
-body.theme-dark .markdown-source-view.mod-cm6 .cm-table th,
-body.theme-dark .markdown-source-view.mod-cm6 .cm-table-widget th {
-    background: transparent;
-    text-align: left;
-    border-bottom: 2px solid var(--void-table-border);
+body.theme-dark :is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-table-widget) thead tr > th:last-child {
+    border-top-right-radius: calc(var(--void-radius-xl) - 1px);
 }
+
+body.theme-dark :is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-table-widget) tbody tr:last-child > td:first-child {
+    border-bottom-left-radius: calc(var(--void-radius-xl) - 1px);
+}
+
+body.theme-dark :is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-table-widget) tbody tr:last-child > td:last-child {
+    border-bottom-right-radius: calc(var(--void-radius-xl) - 1px);
+}
+
 /* Merriweather (latin, latin-ext), embedded so headings work without installing it.
    Copyright the Merriweather Project Authors, SIL Open Font License 1.1 */
 @font-face {
