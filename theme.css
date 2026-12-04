@@ -326,6 +326,11 @@ body.theme-dark .workspace .mod-root .workspace-tab-header {
     box-shadow: none;
 }
 
+/* No divider between the editor tab bar and the note */
+body.theme-dark .workspace .mod-root .workspace-tabs .workspace-tab-header-container {
+    border-bottom: none;
+}
+
 /* Obsidian's curved tab corners and the separators between tabs */
 body.theme-dark .workspace .mod-root .workspace-tab-header::before,
 body.theme-dark .workspace .mod-root .workspace-tab-header::after,
@@ -346,6 +351,7 @@ body.theme-dark .workspace .mod-root .workspace-tab-header.is-active .workspace-
 
 /* New tab button: round, filled with the accent */
 body.theme-dark .workspace .mod-root .workspace-tab-header-new-tab {
+    margin-left: 2.5px;
     padding-top: 0;
     padding-bottom: 0;
 }
