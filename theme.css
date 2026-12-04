@@ -211,6 +211,46 @@ body.theme-dark .tree-item-self.is-active {
     color: var(--nav-item-color-active);
 }
 
+/* Floating left sidebar. Skipped while collapsed so no empty space is left.
+   height: auto overrides Obsidian's 100%, which pushed the bottom margin
+   out of the window */
+body.theme-dark .workspace-split.mod-left-split:not(.is-sidedock-collapsed) {
+    height: auto;
+    margin: 8px 4px 8px 8px;
+    background: transparent;
+}
+
+/* File list and vault switcher are two separate cards */
+body.theme-dark .mod-left-split .workspace-tabs,
+body.theme-dark:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile {
+    background: var(--void-bg-0);
+    border: 1px solid var(--void-bg-3);
+    border-radius: var(--void-radius-xl);
+}
+
+body.theme-dark .mod-left-split .workspace-tabs + .workspace-tabs,
+body.theme-dark:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile {
+    margin-top: 8px;
+}
+
+/* Darker fill and stronger border set the vault card apart from the file list */
+body.theme-dark:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile {
+    background: var(--void-bg-2);
+    border-color: var(--void-table-border);
+}
+
+/* Let the card background show through the inner containers */
+body.theme-dark .mod-left-split .workspace-tab-container,
+body.theme-dark .mod-left-split .workspace-leaf,
+body.theme-dark .mod-left-split .workspace-leaf-content {
+    background: transparent;
+}
+
+/* The card borders replace the divider; the handle still lights up on hover */
+body.theme-dark .mod-left-split > .workspace-leaf-resize-handle:not(:hover) {
+    border-color: transparent;
+}
+
 .workspace-tab-header {
     font-size: 13px;
     color: var(--void-text-1);
@@ -364,9 +404,13 @@ body.theme-dark .titlebar-button:hover {
     background: var(--void-bg-3);
 }
 
-body.theme-dark .sidebar-toggle-button,
 body.theme-dark .workspace-ribbon.mod-left {
     background: var(--void-bg-2);
+}
+
+/* Takes the background of whatever bar or card it sits in */
+body.theme-dark .sidebar-toggle-button {
+    background: transparent;
 }
 
 body.theme-dark .sidebar-toggle-button:hover {
