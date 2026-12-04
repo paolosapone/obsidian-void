@@ -80,7 +80,8 @@
     --text-highlight-bg: rgba(var(--void-highlight-rgb), 0.08);
     --titlebar-text-color: var(--void-titlebar-text);
     --titlebar-text-color-focused: var(--void-titlebar-text-focused);
-    --nav-item-background-active: var(--void-selection);
+    --nav-item-color-active: var(--bold-color);
+    --nav-item-background-active: color-mix(in srgb, var(--bold-color) 18%, transparent);
     --nav-item-background-hover: var(--void-selection);
     --background-modifier-selected: var(--void-bg-3);
     --hr-color: var(--void-text-3);
@@ -207,6 +208,7 @@ body.theme-dark .nav-file-title.is-active,
 body.theme-dark .nav-folder-title.is-active,
 body.theme-dark .tree-item-self.is-active {
     background-color: var(--nav-item-background-active);
+    color: var(--nav-item-color-active);
 }
 
 .workspace-tab-header {
