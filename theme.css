@@ -23,6 +23,8 @@
     --void-titlebar-text-focused: #e8e8e8;
     --void-link-border: rgba(232, 232, 232, 0.25);
     --void-link-border-hover: rgba(255, 255, 255, 0.7);
+    --void-link-external: #8ab4f8;
+    --void-link-external-hover: #b8d2fb;
     --void-transition-fast: 0.15s ease;
 
     --void-radius-sm: 3px;
@@ -98,9 +100,9 @@ body.theme-dark {
     --link-color-hover: var(--void-accent-glow);
     --link-decoration: none;
     --link-decoration-hover: none;
-    /* External links */
-    --link-external-color: var(--void-accent);
-    --link-external-color-hover: var(--void-accent-glow);
+    /* External links: blue, to stand apart from body text and internal links */
+    --link-external-color: var(--void-link-external);
+    --link-external-color-hover: var(--void-link-external-hover);
     --link-external-decoration: none;
     --link-external-decoration-hover: none;
     /* Unresolved links: dimmer in every mode */
@@ -212,6 +214,28 @@ body.theme-dark .markdown-rendered .internal-link:hover,
 body.theme-dark .markdown-source-view .cm-hmd-internal-link:hover,
 body.theme-dark .markdown-source-view .cm-hmd-internal-link .cm-underline:hover {
     border-bottom-color: var(--void-link-border-hover);
+}
+
+/* External links: underline tinted like the text. The editor rules also beat
+   the blockquote color */
+body.theme-dark .markdown-rendered a.external-link,
+body.theme-dark .markdown-source-view.mod-cm6 .cm-content .cm-line :is(.cm-link, .cm-url):not(.cm-hmd-internal-link) .cm-underline {
+    color: var(--void-link-external);
+    font-weight: var(--font-weight-medium);
+    border-bottom: 1px solid color-mix(in srgb, var(--void-link-external) 55%, transparent);
+}
+
+body.theme-dark .markdown-rendered a.external-link:hover,
+body.theme-dark .markdown-source-view.mod-cm6 .cm-content .cm-line :is(.cm-link, .cm-url):not(.cm-hmd-internal-link) .cm-underline:hover {
+    color: var(--void-link-external-hover);
+    border-bottom-color: var(--void-link-external-hover);
+}
+
+/* The icon sits at the right edge of the padding: widening it moves the icon
+   away from the text */
+body.theme-dark .external-link {
+    padding-right: 1em;
+    background-position: center right;
 }
 
 .markdown-source-view.mod-cm6 .cm-hmd-internal-link:hover .cm-underline,
