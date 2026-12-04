@@ -61,7 +61,7 @@
     --code-normal: var(--void-text-0);
     --code-size: 0.9em;
     --inline-code-background: var(--void-bg-4);
-    --inline-code-color: var(--void-accent);
+    --inline-code-color: var(--void-text-0);
 
     --text-normal: var(--void-text-0);
     --text-muted: var(--void-text-1);
@@ -489,7 +489,7 @@ body.theme-dark button.mod-cta {
 body.theme-dark .markdown-preview-view code,
 body.theme-dark .cm-s-obsidian .cm-inline-code {
     background: var(--void-bg-4);
-    color: var(--void-accent);
+    color: var(--void-text-0);
     border: none;
     border-radius: var(--void-radius-sm);
     padding: 0.15em 0.35em;
