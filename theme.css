@@ -418,7 +418,7 @@ body.theme-dark .suggestion-item.is-selected {
 }
 
 body.theme-dark .task-list-item-checkbox {
-    border-radius: var(--void-radius-sm);
+    border-radius: 50%;
 }
 
 body.theme-dark .task-list-item.is-checked {
