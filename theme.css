@@ -133,6 +133,7 @@ body {
     font-size: 1.75em;
     font-weight: var(--font-weight-semibold);
     color: var(--void-accent-glow);
+    letter-spacing: 0;
 }
 
 .markdown-preview-view h2,
@@ -140,7 +141,7 @@ body {
     font-size: 1.35em;
     font-weight: var(--font-weight-medium);
     color: var(--void-accent);
-    letter-spacing: -0.015em;
+    letter-spacing: 0;
     margin-top: 2em;
 }
 
@@ -149,7 +150,7 @@ body {
     font-size: 1.1em;
     font-weight: var(--font-weight-medium);
     color: var(--void-text-0);
-    letter-spacing: -0.01em;
+    letter-spacing: 0;
 }
 
 .markdown-preview-view h4,
@@ -162,7 +163,19 @@ body {
     font-weight: var(--font-weight-medium);
     color: var(--void-text-1);
     text-transform: uppercase;
-    letter-spacing: 0.08em;
+    letter-spacing: 0;
+}
+
+.inline-title {
+    letter-spacing: 0;
+}
+
+/* Breathing room under headings. Padding, because margins on editor lines
+   throw off CodeMirror's cursor positioning */
+.inline-title,
+.markdown-preview-view :is(h1, h2, h3, h4, h5, h6),
+body .markdown-source-view.mod-cm6 .cm-content > .cm-line.HyperMD-header {
+    padding-bottom: 0.3em;
 }
 
 
